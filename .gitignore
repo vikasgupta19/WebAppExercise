@@ -1,0 +1,43 @@
+# Ignore third-party libraries in UI wwwroot
+UI/NotesMvc/wwwroot/lib/
+# .NET build artifacts
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Visual Studio
+*.vs/
+
+# EF Core Migrations snapshots
+Migrations/*Snapshot.cs
+
+# Publish output
+publish/
+
+# npm, node, yarn
+node_modules/
+
+# Other
+*.swp
+*.tmp
+*.bak
+*.orig
+
+# Ignore secrets/config
+secrets.json
+appsettings.*.local.json

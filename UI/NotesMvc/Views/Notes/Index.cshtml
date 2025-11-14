@@ -1,0 +1,51 @@
+@model List<NotesMvc.Models.Note>
+@{
+    ViewBag.Title = "Notes";
+}
+<h2>Notes</h2>
+<link rel="stylesheet" href="~/css/notes.css" />
+<a href="@Url.Action("Create")" class="btn btn-primary">Create Note</a>
+<br /><br />
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Priority</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var note in Model)
+        {
+            var rowClass = note.Priority switch
+            {
+                NotesMvc.Models.Priority.Low => "note-row-low",
+                NotesMvc.Models.Priority.Medium => "note-row-medium",
+                NotesMvc.Models.Priority.High => "note-row-high",
+                _ => ""
+            };
+            var priorityClass = note.Priority switch
+            {
+                NotesMvc.Models.Priority.Low => "note-priority-low",
+                NotesMvc.Models.Priority.Medium => "note-priority-medium",
+                NotesMvc.Models.Priority.High => "note-priority-high",
+                _ => ""
+            };
+        <tr class="@rowClass">
+            <td>@note.Title</td>
+            <td>@note.Content</td>
+            <td><span class="@priorityClass">@note.Priority</span></td>
+            <td>@note.CreatedAt.ToLocalTime().ToString("g")</td>
+            <td>
+                <a href="@Url.Action("Edit", new { id = note.Id })" class="btn btn-sm btn-warning">Edit</a>
+                <form asp-action="Delete" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@note.Id" />
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

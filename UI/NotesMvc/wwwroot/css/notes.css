@@ -1,0 +1,31 @@
+/* Notes color coding styles */
+
+.note-row-low {
+    background-color: #eafaf1 !important;
+    border-left: 8px solid #28a745 !important;
+}
+
+.note-row-medium {
+    background-color: #fffbe6 !important;
+    border-left: 8px solid #ffc107 !important;
+}
+
+.note-row-high {
+    background-color: #fdeaea !important;
+    border-left: 8px solid #dc3545 !important;
+}
+
+.note-priority-low {
+    color: #28a745 !important;
+    font-weight: bold;
+}
+
+.note-priority-medium {
+    color: #ffc107 !important;
+    font-weight: bold;
+}
+
+.note-priority-high {
+    color: #dc3545 !important;
+    font-weight: bold;
+}
