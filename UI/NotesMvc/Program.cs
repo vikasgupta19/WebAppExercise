@@ -15,6 +15,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+// Serve files from wwwroot (css, js, lib, etc.)
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
